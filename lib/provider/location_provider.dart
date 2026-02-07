@@ -22,6 +22,7 @@ String? userAddress;
       _permissionGranted = true;
       lastError = null;
       await getUserLocation();
+      await getuserAddress();
     } else if (status.isPermanentlyDenied) {
       lastError = 'Location permission permanently denied';
       openAppSettings();

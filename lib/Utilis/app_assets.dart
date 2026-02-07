@@ -40,4 +40,11 @@ class AppAsset {
       'assets/images/selectedProfileicon.png';
   static const String unselected_profile_icon =
       'assets/images/unselectedprofileIcon.png';
+
+  static const String intro_img1 = 'assets/images/being-creative.png';
+  static const String intro_img2 = 'assets/images/hot-trending.png';
+  static const String intro_img3 = 'assets/images/intro3.png';
+  static const String intro_img4 = 'assets/images/intr4.png';
+  static const String imgPicker = 'assets/images/imgPicker.png';
+
 }

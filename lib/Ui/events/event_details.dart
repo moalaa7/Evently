@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:evently/Utilis/app_color.dart';
 import 'package:evently/Utilis/app_routes.dart';
 import 'package:evently/Utilis/app_style.dart';
@@ -6,6 +8,7 @@ import 'package:evently/provider/eventlist_provider.dart';
 import 'package:evently/provider/location_provider.dart';
 import 'package:evently/provider/user_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -23,7 +26,8 @@ class EventDetails extends StatefulWidget {
 class _EventDetailsState extends State<EventDetails> {
   late EventlistProvider eventListProvider;
   late Event _event;
-
+  final Completer<GoogleMapController> _controller =
+  Completer<GoogleMapController>();
   @override
   void initState() {
     super.initState();
@@ -177,14 +181,44 @@ class _EventDetailsState extends State<EventDetails> {
                   borderRadius: BorderRadius.circular(15),
                 ),
                 child: Center(
-                  child: Column(
+                  child: _event.address==null?Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.map, size: 50, color: Colors.grey[600]),
                       SizedBox(height: 10),
                       Text('Map View', style: AppStyle.bold16gray),
                     ],
-                  ),
+                  ):
+                  GoogleMap(
+                    myLocationEnabled: false,
+                    myLocationButtonEnabled: false,
+
+                    onMapCreated: (controller) {
+                      if (!_controller.isCompleted) {
+                        _controller.complete(controller);
+                      }
+                      final target =LatLng(_event.latitude!, _event.longitude!);
+                          // locationProvider.userLocation ??
+                          //     const LatLng(26.728922949999145, 29.64474107942567);
+                      controller.animateCamera(CameraUpdate.newLatLng(target));
+                    },
+                    circles: {
+                      Circle(   circleId: const CircleId('eventLocation'),
+                        center: LatLng(_event.latitude!, _event.longitude!),
+                        fillColor: Colors.black,
+                        strokeColor: AppColor.primaryLightColor.withValues(alpha: 0.5),
+                        radius: 5,
+                        strokeWidth: 15,
+                      )
+                    },
+                    zoomControlsEnabled: false,
+                    initialCameraPosition: const CameraPosition(
+                      target:  LatLng(26.728922949999145, 29.64474107942567),
+                      zoom: 12,
+                    ),
+                  )
+
+                  ,
                 ),
               ),
               SizedBox(height: height * 0.02),

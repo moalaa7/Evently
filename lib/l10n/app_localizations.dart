@@ -547,6 +547,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Welcome Back ✨'**
   String get welcome_back;
+
+  /// No description provided for @on_boarding_title1.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalize Your Experience'**
+  String get on_boarding_title1;
+
+  /// No description provided for @on_boarding_desc1.
+  ///
+  /// In en, this message translates to:
+  /// **' Choose your preferred theme and language to get started with a comfortable, tailored experience that suits your style. '**
+  String get on_boarding_desc1;
+
+  /// No description provided for @on_boarding_desc2.
+  ///
+  /// In en, this message translates to:
+  /// **'Dive into a world of events crafted to fit your unique interests. Whether you\'re into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.'**
+  String get on_boarding_desc2;
+
+  /// No description provided for @on_boarding_title2.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Events That Inspire You'**
+  String get on_boarding_title2;
+
+  /// No description provided for @on_boarding_desc3.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the hassle out of organizing events with our all-in-one planning tools. From setting up invites and managing RSVPs to scheduling reminders and coordinating details, we\'ve got you covered. Plan with ease and focus on what matters – creating an unforgettable experience for you and your guests.'**
+  String get on_boarding_desc3;
+
+  /// No description provided for @on_boarding_title3.
+  ///
+  /// In en, this message translates to:
+  /// **'Effortless Event Planning'**
+  String get on_boarding_title3;
+
+  /// No description provided for @on_boarding_title4.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect with Friends & Share Moments'**
+  String get on_boarding_title4;
+
+  /// No description provided for @on_boarding_desc4.
+  ///
+  /// In en, this message translates to:
+  /// **'Make every event memorable by sharing the experience with others. Our platform lets you invite friends, keep everyone in the loop, and celebrate moments together. Capture and share the excitement with your network, so you can relive the highlights and cherish the memories.'**
+  String get on_boarding_desc4;
+
+  /// No description provided for @lets_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s Start'**
+  String get lets_start;
 }
 
 class _AppLocalizationsDelegate

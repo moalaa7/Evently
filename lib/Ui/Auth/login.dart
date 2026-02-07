@@ -14,7 +14,7 @@ import 'package:evently/provider/eventlist_provider.dart';
 import 'package:evently/provider/user_provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -27,15 +27,15 @@ class Login extends StatefulWidget {
 
 class _LoginState extends State<Login> {
   TextEditingController emailController = TextEditingController(
-    text: 'memo@gmail.com',
+    // text: 'memo@gmail.com',
   );
 
   TextEditingController passwordController = TextEditingController(
-    text: 'memo12345',
+    // text: 'memo12345',
   );
 
   final _formKey = GlobalKey<FormState>();
-
+  bool isSecure = true;
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
@@ -76,7 +76,17 @@ class _LoginState extends State<Login> {
                     hintStyle: Theme.of(context).textTheme.displayMedium,
                     hintText: AppLocalizations.of(context)!.password,
                     prefixIcon: Icon(Icons.lock_outline),
-                    suffixIcon: Icon(Icons.visibility_off),
+                    suffixIcon: IconButton(
+                      onPressed: () {
+                        isSecure == true ? isSecure = false : isSecure = true;
+                        setState(() {});
+                      },
+                      icon: isSecure
+                          ? Icon(Icons.visibility)
+                          : Icon(Icons.visibility_off),
+                    ),
+                    obscureText: isSecure,
+                    obscuringCharacter: '*',
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
@@ -160,8 +170,8 @@ class _LoginState extends State<Login> {
                   ),
                   SizedBox(height: height * 0.02),
                   CustomButton(
-                    onPressed: () {
-                      signInWithGoogle();
+                    onPressed: () async {
+                      await signInWithGoogle();
                     },
                     text: AppLocalizations.of(context)!.login_with_google,
                     size: Size(width, height * 0.08),
@@ -253,33 +263,116 @@ class _LoginState extends State<Login> {
         );
       }
     }
-
-
-
-
   }
+  // Future<UserCredential?> signInWithGoogle() async {
+  //   // Trigger the authentication flow
+  //   final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+
+  //   // Obtain the auth details from the request
+  //   if (googleUser == null)return  null;
+
+  //   final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+
+  //   // Create a new credential
+  //   final credential = GoogleAuthProvider.credential(idToken: googleAuth.idToken);
+
+  //   // Once signed in, return the UserCredential
+  //   final  userCredential= await FirebaseAuth.instance.signInWithCredential(credential);
+  //   MyUser user = MyUser(
+  //       id:userCredential.user!.uid,
+  //       name: userCredential.additionalUserInfo?.profile?["name"],
+  //       email:  userCredential.additionalUserInfo?.profile?["email"],);
+  //   await FireBaseUtilis.addUser(user);
+  //   return userCredential;
+
+  // }
   Future<UserCredential?> signInWithGoogle() async {
-    // Trigger the authentication flow
-    final GoogleSignInAccount? googleUser = await GoogleSignIn.instance.authenticate();
+    if (!mounted) return null;
+    DialogUtils.showLoading(context: context, loadingText: 'Loading...');
+    try {
+      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+      if (googleUser == null) {
+        if (mounted) DialogUtils.hideLoading(context: context);
+        return null;
+      }
 
-    // Obtain the auth details from the request
-    if (googleUser == null)return  null;
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
 
-    final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
 
-    // Create a new credential
-    final credential = GoogleAuthProvider.credential(idToken: googleAuth.idToken);
+      final userCredential = await FirebaseAuth.instance.signInWithCredential(
+        credential,
+      );
+      final firebaseUser = userCredential.user!;
 
-    // Once signed in, return the UserCredential
-    final  userCredential= await FirebaseAuth.instance.signInWithCredential(credential);
-    MyUser user = MyUser(
-        id: userCredential.additionalUserInfo?.profile?["email"],
-        name: userCredential.additionalUserInfo?.profile?["name"],
-        email: userCredential.user!.uid);
-    await FireBaseUtilis.addUser(user);
-    return userCredential;
+      final MyUser user = MyUser(
+        id: firebaseUser.uid,
+        name: firebaseUser.displayName ?? googleUser.displayName ?? '',
+        email: firebaseUser.email ?? '',
+      );
+      await FireBaseUtilis.addUser(user);
 
+      if (!mounted) return userCredential;
+      var userProvider = Provider.of<UserProvider>(context, listen: false);
+      userProvider.updateUser(user);
+      var eventListProvider = Provider.of<EventlistProvider>(
+        context,
+        listen: false,
+      );
+      eventListProvider.changeSelectedIndex(0, userProvider.currentUser!.id);
+
+      DialogUtils.hideLoading(context: context);
+      DialogUtils.showMessage(
+        posActionName: 'ok',
+        posAction: () {
+          Navigator.pushReplacementNamed(context, AppRoutes.homeRouteName);
+        },
+        context: context,
+        message: AppLocalizations.of(context)!.login_success,
+      );
+      return userCredential;
+    } on PlatformException catch (e) {
+      if (!mounted) return null;
+      DialogUtils.hideLoading(context: context);
+      String message = e.message ?? e.toString();
+      if (e.code == 'channel-error') {
+        message =
+            'Google Sign-In connection failed. Please fully close the app and open it again (do not use hot reload). If it persists, check that your app\'s SHA-1 is added in Firebase Console.';
+      }
+      DialogUtils.showMessage(
+        context: context,
+        message: message,
+        title: 'Google Sign-In Error',
+        posActionName: 'OK',
+      );
+      return null;
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return null;
+      DialogUtils.hideLoading(context: context);
+      DialogUtils.showMessage(
+        context: context,
+        message: e.message ?? e.code,
+        title: 'Error',
+        posActionName: 'OK',
+      );
+      return null;
+    } catch (e) {
+      if (!mounted) return null;
+      DialogUtils.hideLoading(context: context);
+      DialogUtils.showMessage(
+        context: context,
+        message: e.toString(),
+        title: 'Error',
+        posActionName: 'OK',
+      );
+      return null;
+    }
   }
+
   //
   // Future<UserCredential> signInWithGoogle() async {
   //
@@ -303,5 +396,4 @@ class _LoginState extends State<Login> {
   //   // Once signed in, return the UserCredential
   //   return await FirebaseAuth.instance.signInWithCredential(credential);
   // }
-
 }
