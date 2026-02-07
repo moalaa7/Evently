@@ -17,7 +17,29 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   var selectedIndex = 0;
-  List<Widget> pages = [HomeTab(), MapTab(), FavoritesTab(), ProfileTab()];
+  final List<Widget> _pages = [];
+
+  Widget _buildPage(int index) {
+    while (_pages.length <= index) {
+      _pages.add(_createPageForIndex(_pages.length));
+    }
+    return _pages[index];
+  }
+
+  Widget _createPageForIndex(int index) {
+    switch (index) {
+      case 0:
+        return HomeTab();
+      case 1:
+        return MapTab();
+      case 2:
+        return FavoritesTab();
+      case 3:
+        return ProfileTab();
+      default:
+        return HomeTab();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +97,7 @@ class _HomeScreenState extends State<HomeScreen> {
           },
         ),
       ),
-      body: pages[selectedIndex],
+      body: _buildPage(selectedIndex),
     );
   }
 

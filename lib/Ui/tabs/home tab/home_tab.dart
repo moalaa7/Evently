@@ -31,9 +31,11 @@ class _HomeTabState extends State<HomeTab> {
   void initState() {
     super.initState();
     _initUser();
-    final locationProvider = Provider.of<LocationProvider>(context, listen: false);
+    final locationProvider = Provider.of<LocationProvider>(
+      context,
+      listen: false,
+    );
     locationProvider.checkPermission();
-
   }
 
   Future<void> _initUser() async {
@@ -55,7 +57,7 @@ class _HomeTabState extends State<HomeTab> {
     var eventListProvider = Provider.of<EventlistProvider>(context);
     var userProvider = Provider.of<UserProvider>(context);
     var themeProvider = Provider.of<ThemeProvider>(context);
-var locationProvider=Provider.of<LocationProvider>(context);
+    var locationProvider = Provider.of<LocationProvider>(context);
     // Wait until user is loaded to avoid null access
     if (_loadingUser || userProvider.currentUser == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
@@ -125,8 +127,11 @@ var locationProvider=Provider.of<LocationProvider>(context);
                 children: [
                   Icon(Icons.location_on, color: AppColor.whiteColor, size: 20),
                   SizedBox(width: width * 0.02),
-                  Text(locationProvider.userAddress??'',
-                      overflow: TextOverflow.ellipsis, style: AppStyle.bold12white),
+                  Text(
+                    locationProvider.userAddress ?? '',
+                    overflow: TextOverflow.ellipsis,
+                    style: AppStyle.bold12white,
+                  ),
                 ],
               ),
               DefaultTabController(

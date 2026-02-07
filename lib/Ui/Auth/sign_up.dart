@@ -3,6 +3,7 @@ import 'package:evently/Ui/widgets/custom_text_formfield.dart';
 import 'package:evently/Ui/widgets/language_switcher.dart';
 import 'package:evently/Utilis/app_assets.dart';
 import 'package:evently/Utilis/app_color.dart';
+import 'package:evently/Utilis/app_routes.dart';
 import 'package:evently/Utilis/app_style.dart';
 import 'package:evently/Utilis/dialog_utilis.dart';
 import 'package:evently/Utilis/firebaseutilis.dart';
@@ -32,7 +33,7 @@ class _SignUpState extends State<SignUp> {
   TextEditingController passwordController = TextEditingController();
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
+bool isSecure=true;
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
@@ -83,8 +84,17 @@ class _SignUpState extends State<SignUp> {
                   validator: (val) => AppValidators.validatePassword(val),
                   controller: passwordController,
                   hintText: AppLocalizations.of(context)!.password,
-                  suffixIcon: Icon(Icons.visibility_off),
                   prefixIcon: Icon(Icons.lock_outline),
+                  suffixIcon:   IconButton(onPressed: () {
+                    isSecure==true?isSecure=false:isSecure=true;
+                    setState(() {
+
+                    });
+                  }, icon: isSecure? Icon(Icons.visibility): Icon(Icons.visibility_off))
+                  ,
+                  obscureText: isSecure,
+                  obscuringCharacter: '*',
+
                 ),
                 SizedBox(height: height * 0.02),
                 CustomTextFormField(
@@ -95,8 +105,17 @@ class _SignUpState extends State<SignUp> {
                   ),
                   controller: rePasswordController,
                   hintText: AppLocalizations.of(context)!.re_password,
-                  suffixIcon: Icon(Icons.visibility_off),
                   prefixIcon: Icon(Icons.lock_outline),
+                  suffixIcon:   IconButton(onPressed: () {
+                    isSecure==true?isSecure=false:isSecure=true;
+                    setState(() {
+
+                    });
+                  }, icon: isSecure? Icon(Icons.visibility): Icon(Icons.visibility_off))
+                  ,
+                  obscureText: isSecure,
+                  obscuringCharacter: '*',
+
                 ),
                 SizedBox(height: height * 0.02),
                 CustomButton(
@@ -170,6 +189,11 @@ class _SignUpState extends State<SignUp> {
         DialogUtils.showMessage(
           context: context,
           message: AppLocalizations.of(context)!.register_success,
+          posActionName: "ok",
+          posAction: () {
+            Navigator.pushReplacementNamed(context, AppRoutes.homeRouteName);
+            // Navigator.pushNamed(context, AppRoutes.homeRouteName);
+          },
         );
       } on FirebaseAuthException catch (e) {
         if (e.code == 'weak-password') {

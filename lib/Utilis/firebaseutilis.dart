@@ -35,8 +35,10 @@ class FireBaseUtilis {
     return getUsersCollection().doc(user.id).set(user);
   }
 
-  static Future<MyUser?> readUser(String id) async {
+  static Future<MyUser?>? readUser(String id) async {
     var querySnapshot = await getUsersCollection().doc(id).get();
     return querySnapshot.data();
   }
+
+ 
 }
