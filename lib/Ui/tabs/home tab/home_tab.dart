@@ -2,7 +2,6 @@ import 'package:evently/Ui/events/event_details.dart';
 import 'package:evently/Ui/tabs/home%20tab/event_items.dart';
 import 'package:evently/Ui/tabs/home%20tab/event_tab_item.dart';
 import 'package:evently/Ui/widgets/language_switcher.dart';
-import 'package:evently/Utilis/app_assets.dart';
 import 'package:evently/Utilis/app_color.dart';
 import 'package:evently/Utilis/app_style.dart';
 import 'package:evently/Utilis/firebaseutilis.dart';

@@ -27,6 +27,8 @@ class IntroductionScreen extends StatelessWidget {
     return Scaffold(
       //backgroundColor: AppColors.whiteColor,
       appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         title: Image.asset(AppAsset.intrologo),
         centerTitle: true,
         //backgroundColor: AppColors.whiteColor,

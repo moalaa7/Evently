@@ -1,21 +1,16 @@
-import 'dart:io';
-
 import 'package:evently/Ui/tabs/profile/language_sheet.dart';
 import 'package:evently/Ui/tabs/profile/profile_img_item.dart';
 import 'package:evently/Ui/tabs/profile/theme_sheet.dart';
 import 'package:evently/Ui/widgets/custom_button.dart';
-import 'package:evently/Utilis/app_assets.dart';
 import 'package:evently/Utilis/app_color.dart';
 import 'package:evently/Utilis/app_routes.dart';
 import 'package:evently/Utilis/app_style.dart';
-import 'package:evently/models/my_user.dart';
 import 'package:evently/provider/user_provider.dart';
 import 'package:evently/provider/languge_provider.dart';
 import 'package:evently/provider/theme_provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:evently/l10n/app_localizations.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 class ProfileTab extends StatefulWidget {
@@ -26,7 +21,6 @@ class ProfileTab extends StatefulWidget {
 }
 
 class _ProfileTabState extends State<ProfileTab> {
-
   @override
   Widget build(BuildContext context) {
     var languageprovider = Provider.of<LanguageProvider>(context);
@@ -38,25 +32,18 @@ class _ProfileTabState extends State<ProfileTab> {
     return Scaffold(
       appBar: AppBar(
         shape: RoundedRectangleBorder(
-          borderRadius:  languageprovider.selectedLanguage=='en'?
-          BorderRadiusGeometry.only(
-            bottomLeft: Radius.circular(64),
-          ):  BorderRadiusGeometry.only(
-            bottomRight: Radius.circular(64),
-          )
-
-          ,
+          borderRadius: languageprovider.selectedLanguage == 'en'
+              ? BorderRadiusGeometry.only(bottomLeft: Radius.circular(64))
+              : BorderRadiusGeometry.only(bottomRight: Radius.circular(64)),
         ),
         toolbarHeight: height * 0.2,
         backgroundColor: AppColor.primaryLightColor,
         title: Row(
-
           children: [
-
             ProfileImgItem(),
 
             // Image.asset(AppAsset.routelogo),
-SizedBox(width: width*0.1,),
+            SizedBox(width: width * 0.1),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

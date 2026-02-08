@@ -187,13 +187,15 @@ bool isSecure=true;
         //todo hide loading
         DialogUtils.hideLoading(context: context);
         DialogUtils.showMessage(
-          context: context,
-          message: AppLocalizations.of(context)!.register_success,
-          posActionName: "ok",
+
           posAction: () {
-            Navigator.pushReplacementNamed(context, AppRoutes.homeRouteName);
-            // Navigator.pushNamed(context, AppRoutes.homeRouteName);
-          },
+
+            Navigator.pushNamedAndRemoveUntil(context, AppRoutes.homeRouteName,
+                (route) => false,);
+            // pushReplacementNamed(context, AppRoutes.homeRouteName);
+          },context: context,
+            message: AppLocalizations.of(context)!.register_success,
+            posActionName: "ok",
         );
       } on FirebaseAuthException catch (e) {
         if (e.code == 'weak-password') {

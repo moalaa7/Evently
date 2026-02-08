@@ -1,4 +1,3 @@
-import 'dart:io';
 
 class MyUser {
   static const String collectionName = 'Users';

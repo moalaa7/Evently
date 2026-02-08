@@ -1,4 +1,3 @@
-import 'package:evently/Ui/on_boarding/on_boarding.dart';
 import 'package:evently/provider/app_state_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
