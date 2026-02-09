@@ -1,7 +1,7 @@
 # Evently
 
 A Flutter event discovery app that lets users browse events, save favorites, view them on a map, and manage their profile. Built with Firebase and Google Maps.
-
+Demo: (https://youtu.be/D5KACzZ3YMY?si=O-LP9yoXP1iWBAUt)
 ## Features
 
 - **Authentication** – Email/password sign up & login, Google Sign-in, forgot password
