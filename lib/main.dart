@@ -19,11 +19,9 @@ import 'package:evently/provider/location_provider.dart';
 import 'package:evently/provider/theme_provider.dart';
 import 'package:evently/provider/user_provider.dart';
 import 'package:evently/root_wrapper.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'Ui/on_boarding/on_boarding.dart';
 import 'firebase_options.dart';
 
@@ -48,63 +46,20 @@ Future<void> main() async {
   );
 }
 
-
-
 class MyApp extends StatelessWidget {
-   MyApp({super.key,});
+  MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     var languageProvider = Provider.of<LanguageProvider>(context);
     var themeProvider = Provider.of<ThemeProvider>(context);
-    var userProvider = Provider.of<UserProvider>(context,);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       locale: Locale(languageProvider.selectedLanguage),
       title: 'Evently',
-
-home: RootWrapper(),
-      // home: StreamBuilder<User?>(
-      //   stream: FirebaseAuth.instance.authStateChanges(),
-      //   builder: (context, snapshot) {
-      //     if (snapshot.connectionState == ConnectionState.waiting) {
-      //       return const Scaffold(
-      //         body: Center(child: CircularProgressIndicator()),
-      //       );
-      //     }
-      //
-      //     final firebaseUser = snapshot.data;
-      //     if (firebaseUser == null) {
-      //       userProvider.currentUser = null;
-      //       return Login();
-      //     }
-      //
-      //     return FutureBuilder<MyUser?>(
-      //       future: FireBaseUtilis.readUser(firebaseUser.uid),
-      //       builder: (context, userSnapshot) {
-      //         if (userSnapshot.connectionState == ConnectionState.waiting) {
-      //           return const Scaffold(
-      //             body: Center(child: CircularProgressIndicator()),
-      //           );
-      //         }
-      //
-      //         final myUser = userSnapshot.data;
-      //         if (myUser != null) {
-      //           WidgetsBinding.instance.addPostFrameCallback((_) {
-      //             userProvider.updateUser(myUser);
-      //           });
-      //         }
-      //
-      //         return HomeScreen();
-      //       },
-      //     );
-      //   },
-      // ),
-      // initialRoute:
-      //     ? AppRoutes.homeRouteName
-      //     : AppRoutes.loginRouteName,
+      home: RootWrapper(),
       routes: {
         AppRoutes.introRouteName: (context) => IntroductionScreen(),
         AppRoutes.onBoardingRouteName: (context) => OnBoardingScreen(),
@@ -116,7 +71,6 @@ home: RootWrapper(),
         AppRoutes.locationPicker: (context) => LocationPicker(),
         AppRoutes.editEvent: (context) => EditEvent(),
         AppRoutes.authRouteName: (context) => AuthWrapper(),
-
       },
 
       theme: AppTheme.lightMode,
@@ -125,3 +79,43 @@ home: RootWrapper(),
     );
   }
 }
+
+// home: StreamBuilder<User?>(
+//   stream: FirebaseAuth.instance.authStateChanges(),
+//   builder: (context, snapshot) {
+//     if (snapshot.connectionState == ConnectionState.waiting) {
+//       return const Scaffold(
+//         body: Center(child: CircularProgressIndicator()),
+//       );
+//     }
+//
+//     final firebaseUser = snapshot.data;
+//     if (firebaseUser == null) {
+//       userProvider.currentUser = null;
+//       return Login();
+//     }
+//
+//     return FutureBuilder<MyUser?>(
+//       future: FireBaseUtilis.readUser(firebaseUser.uid),
+//       builder: (context, userSnapshot) {
+//         if (userSnapshot.connectionState == ConnectionState.waiting) {
+//           return const Scaffold(
+//             body: Center(child: CircularProgressIndicator()),
+//           );
+//         }
+//
+//         final myUser = userSnapshot.data;
+//         if (myUser != null) {
+//           WidgetsBinding.instance.addPostFrameCallback((_) {
+//             userProvider.updateUser(myUser);
+//           });
+//         }
+//
+//         return HomeScreen();
+//       },
+//     );
+//   },
+// ),
+// initialRoute:
+//     ? AppRoutes.homeRouteName
+//     : AppRoutes.loginRouteName,
